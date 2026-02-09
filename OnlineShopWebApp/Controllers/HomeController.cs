@@ -1,6 +1,8 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
+using OnlineShopWebApp.Repositories;
+using System.Diagnostics;
+using System.Xml.Linq;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -13,9 +15,17 @@ namespace OnlineShopWebApp.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index()
+        public string Index()
         {
-            return View();
+            var products = ProductRepository.GetAll();
+
+            var result = String.Empty;
+
+            foreach (var product in products)
+            {
+                result += product + Environment.NewLine + Environment.NewLine;
+            }
+            return result;
         }
 
         public IActionResult Privacy()
