@@ -4,9 +4,15 @@ namespace OnlineShopWebApp.Controllers
 {
     public class CalculatorController : Controller
     {
-        public IActionResult Index(double numb1, double numb2)
+        public string Index(double numb1, double numb2, string operation = "+")
         {
-            return Content(Convert.ToString(numb1 + numb2));
+            switch (operation)
+            {
+                case "+": return Convert.ToString(numb1 + numb2);
+                case "-": return Convert.ToString(numb1 - numb2);
+                case "*": return Convert.ToString(numb1 * numb2);
+                default: return "Вы использовали недопустимый символ для операции. Допустимые символы: '+', '-', '*'";
+            }
         }
     }
 }
