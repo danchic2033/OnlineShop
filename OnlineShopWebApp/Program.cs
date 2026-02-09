@@ -27,7 +27,7 @@ namespace OnlineShopWebApp
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}")
+                pattern: "{controller=Start}/{action=Hello}")
                 .WithStaticAssets();
 
             app.Run();
