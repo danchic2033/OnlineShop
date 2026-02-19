@@ -5,9 +5,12 @@ namespace OnlineShopWebApp.Controllers
 {
     public class ProductController : Controller
     {
-        public IActionResult Index()
+        public IActionResult Index(int id)
         {
-            return View();
+            var products = ProductRepository.GetAll();
+
+            var product = products.FirstOrDefault(x => x.Id == id);
+            return View(product);
         }
     }
 }
