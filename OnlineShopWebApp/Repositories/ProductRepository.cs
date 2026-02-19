@@ -16,5 +16,10 @@ namespace OnlineShopWebApp.Repositories
         {
             return _products;
         }
+
+        public static Product? TryGetById(int id)
+        {
+            return _products.FirstOrDefault(product => product.Id == id);
+        }
     }
 }

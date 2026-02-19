@@ -1,7 +1,8 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public class BasketItem
+    public class CartItem
     {
+        public Guid Id { get; set; }
         public Product Product { get; set; }
         public int Quantity { get; set; }
         public decimal TotalPrice => Product.Cost * Quantity;
