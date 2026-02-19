@@ -1,31 +1,42 @@
-﻿<div style="width: 1440px; height: 1024px; position: relative; background: white; overflow: hidden">
-  <div style="width: 1440px; height: 91px; left: 0px; top: 0px; position: absolute; background: #D9D9D9"></div>
-  <div style="width: 339px; height: 48px; left: 13px; top: 26px; position: absolute; color: black; font-size: 32px; font-family: Inria Sans; font-weight: 400; word-wrap: break-word">WOMEN’S SHOPPING</div>
-  <div style="width: 661px; height: 52px; left: 390px; top: 18px; position: absolute; background: white; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); border-radius: 20px"></div>
-  <div style="width: 48px; height: 48px; left: 1095px; top: 22px; position: absolute; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); overflow: hidden">
-    <div style="width: 48px; height: 48.02px; left: 0.01px; top: -0.03px; position: absolute; background: black"></div>
-  </div>
-  <div style="width: 48px; height: 48px; left: 1187px; top: 22px; position: absolute; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)">
-    <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: black"></div>
-  </div>
-  <div style="width: 48px; height: 48px; left: 1371px; top: 22px; position: absolute; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); overflow: hidden">
-    <div style="width: 36px; height: 20px; left: 6px; top: 28px; position: absolute; background: black"></div>
-    <div style="width: 24px; height: 24px; left: 12px; top: 0px; position: absolute; background: black"></div>
-  </div>
-  <div style="width: 48px; height: 48px; left: 1279px; top: 22px; position: absolute; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); overflow: hidden">
-    <div style="width: 48px; height: 48px; left: 0px; top: 0px; position: absolute; background: black"></div>
-  </div>
-  <div style="width: 1106px; height: 563px; left: 167px; top: 138px; position: absolute; background: #D9D9D9; border-radius: 20px"></div>
-  <div style="width: 563px; height: 563px; left: 167px; top: 138px; position: absolute; background: #D9D9D9; border-radius: 20px"></div>
-  <img style="width: 563px; height: 563px; left: 167px; top: 138px; position: absolute; border-top-left-radius: 20px; border-bottom-left-radius: 20px" src="/img/худи_1.jpg" />
-  <div style="width: 442px; height: 55px; left: 769px; top: 165px; position: absolute; color: black; font-size: 32px; font-family: Inria Sans; font-weight: 700; word-wrap: break-word">Серое худи с капюшоном </div>
-  <div style="width: 500px; left: 769px; top: 294px; position: absolute; color: black; font-size: 24px; font-family: Inria Sans; font-weight: 300; word-wrap: break-word">Стильное женское худи из плотного трикотажа в нейтральном сером цвете. Ткань обладает легкой фактурой, аккуратные швы подчеркивают качество исполнения. Идеально подходит для городских образов и повседневной носки.</div>
-  <div style="width: 19px; height: 19px; left: 921px; top: 230px; position: absolute; overflow: hidden">
-    <div style="width: 19px; height: 18.39px; left: 0.01px; top: 0.15px; position: absolute; background: black"></div>
-  </div>
-  <div style="left: 793px; top: 225px; position: absolute; color: black; font-size: 24px; font-family: Inria Sans; font-weight: 300; word-wrap: break-word">Рейтинг:  5</div>
-  <div style="width: 452px; height: 115px; left: 789px; top: 504px; position: absolute; background: black; border-radius: 20px"></div>
-  <div style="left: 825px; top: 540px; position: absolute; color: white; font-size: 36px; font-family: Inria Sans; font-weight: 700; word-wrap: break-word">Добавить в корзину</div>
-  <div style="left: 932px; top: 635px; position: absolute; color: black; font-size: 20px; font-family: Inria Sans; font-weight: 300; word-wrap: break-word">Цена: 2500 рублей</div>
-  <div style="left: 919px; top: 664px; position: absolute; color: black; font-size: 20px; font-family: Inria Sans; font-weight: 300; word-wrap: break-word">Продолжить покупки</div>
+﻿@model List<Product>
+
+<div class="row justify-content-center">
+    @if (Model != null)
+    {
+        @foreach (var product in Model)
+        {
+        <div class="col-3 mb-3">
+                <div class="card h-100">
+                    <img class="card-img-top" src="@product.PhotoPath">
+                    <div class="card-body text-center">
+                            <h4>@product.Name</h4>
+                        <h2 class="text-danger">@product.Cost</h2>
+
+                        <a class="btn btn-success" href="#">Добавить в корзину</a>
+                    </div>
+                </div>
+            </div>
+                    <div class="col-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6>@product.Description</h6>
+                    </div>
+                </div>
+            </div>
+         }
+        
+    }
+    else
+    {
+    <div class="col-auto m-5">
+            <h2>Такого товара не существует!</h2>
+        </div>
+    }
+</div>
+
+
+<div class="row justify-content-center">
+    <div class="col-auto m-5">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-success">Продолжить покупки</a>
+    </div>
 </div>
