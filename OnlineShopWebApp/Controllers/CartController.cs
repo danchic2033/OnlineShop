@@ -26,5 +26,17 @@ namespace OnlineShopWebApp.Controllers
             _cartRepository.Add(product, Constants.UserId);
             return RedirectToAction("Index");
         }
+
+        public IActionResult Clear()
+        {
+            _cartRepository.Clear(Constants.UserId);
+            return RedirectToAction("Index");
+        }
+
+        public IActionResult Subtract(int productId)
+        {
+            _cartRepository.Substract(productId, Constants.UserId);
+            return RedirectToAction("Index");
+        }
     }
 }
