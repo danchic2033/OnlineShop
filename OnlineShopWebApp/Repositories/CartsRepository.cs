@@ -3,7 +3,7 @@ using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Repositories
 {
-    public class CartsRepository
+    public class CartsRepository : ICartsRepository
     {
         private readonly List<Cart> _carts = [];
         public Cart? TryGetByUserId(string userId)

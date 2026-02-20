@@ -8,8 +8,8 @@ namespace OnlineShopWebApp.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ProductRepository _productRepository;
-        public HomeController(ProductRepository productRepository)
+        private readonly IProductRepository _productRepository;
+        public HomeController(IProductRepository productRepository)
         {
             _productRepository = productRepository;
         }
