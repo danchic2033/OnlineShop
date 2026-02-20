@@ -12,6 +12,7 @@ namespace OnlineShopWebApp
             builder.Services.AddControllersWithViews();
             builder.Services.AddSingleton<IProductRepository, ProductRepository>();
             builder.Services.AddSingleton<ICartsRepository, CartsRepository>();
+            builder.Services.AddSingleton<IOrdersRepository, OrdersRepository>();
 
             var app = builder.Build();
 
