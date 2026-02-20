@@ -5,10 +5,10 @@ namespace OnlineShopWebApp.Controllers
 {
     public class CartController : Controller
     {
-        private readonly CartsRepository _cartRepository;
-        private readonly ProductRepository _productRepository;
+        private readonly ICartsRepository _cartRepository;
+        private readonly IProductRepository _productRepository;
 
-        public CartController(CartsRepository cartRepository, ProductRepository productRepository)
+        public CartController(ICartsRepository cartRepository, IProductRepository productRepository)
         {
             _cartRepository = cartRepository;
             _productRepository = productRepository;

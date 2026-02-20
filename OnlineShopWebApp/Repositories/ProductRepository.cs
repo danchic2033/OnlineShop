@@ -2,11 +2,11 @@
 
 namespace OnlineShopWebApp.Repositories
 {
-    public  class ProductRepository
+    public class ProductRepository : IProductRepository
     {
         private readonly List<Product> _products;
 
-        public ProductRepository() 
+        public ProductRepository()
         {
             _products =
             [
