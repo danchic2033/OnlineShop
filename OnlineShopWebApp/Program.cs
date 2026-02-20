@@ -1,3 +1,5 @@
+using OnlineShopWebApp.Repositories;
+
 namespace OnlineShopWebApp
 {
     public class Program
@@ -8,6 +10,8 @@ namespace OnlineShopWebApp
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddSingleton<ProductRepository>();
+            builder.Services.AddSingleton<CartsRepository>();
 
             var app = builder.Build();
 
