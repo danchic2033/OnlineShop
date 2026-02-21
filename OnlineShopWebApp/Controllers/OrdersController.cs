@@ -21,7 +21,8 @@ namespace OnlineShopWebApp.Controllers
             return View(cart);
         }
 
-        public IActionResult Buy()
+        [HttpPost]
+        public IActionResult Buy(DeliveryInfo deliveryInfo)
         {
             var cart = _cartRepository.TryGetByUserId(Constants.UserId);
 
