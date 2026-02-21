@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Models;
+using OnlineShopWebApp.Repositories;
 
 namespace OnlineShopWebApp.Controllers
 {
-    public class AdminController : Controller
+    public class AdminController(IProductRepository productRepository) : Controller
     {
         public IActionResult Orders()
         {
@@ -18,7 +20,37 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Products()
         {
+            var products = productRepository.GetAll();
+            return View(products);
+        }
+
+        public IActionResult DeleteProduct(int id)
+        {
+            productRepository.Delete(id);
+            return RedirectToAction("Products");
+        }
+
+        public ActionResult AddProduct()
+        {
             return View();
+        }
+        [HttpPost]
+        public ActionResult AddProduct(Product product)
+        {
+            productRepository.Add(product);
+            return RedirectToAction("Products");
+        }
+
+        public ActionResult UpdateProduct(int id)
+        {
+            var product = productRepository.TryGetById(id);
+            return View(product);
+        }
+        [HttpPost]
+        public ActionResult UpdateProduct(Product product)
+        {
+            productRepository.Update(product);
+            return RedirectToAction("Products");
         }
     }
 }
