@@ -17,6 +17,14 @@
                         <li class="nav-item">
                             @await Component.InvokeAsync("Cart")
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                                asp-area=""
+                                asp-controller="Account"
+                                asp-action="Authorization">
+                                Авторизация
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
