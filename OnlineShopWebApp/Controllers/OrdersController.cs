@@ -22,7 +22,7 @@ namespace OnlineShopWebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Buy(DeliveryInfo deliveryInfo)
+        public IActionResult Buy(DeliveryUser deliveryUser)
         {
             var cart = _cartRepository.TryGetByUserId(Constants.UserId);
 
@@ -34,7 +34,8 @@ namespace OnlineShopWebApp.Controllers
             var order = new Order
             {
                 UserId = Constants.UserId,
-                Items = cart.Items
+                Items = cart.Items,
+                DeliveryUser = deliveryUser
             };
 
             _ordersRepository.Add(order);
