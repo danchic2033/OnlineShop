@@ -18,5 +18,10 @@ namespace OnlineShopWebApp.Controllers
             var products = _productRepository.GetAll();
             return View(products);
         }
+        public IActionResult Search(string query)
+        {
+            var products = _productRepository.Search(query);
+            return View(products);
+        }
     }
 }
