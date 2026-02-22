@@ -4,12 +4,29 @@ using OnlineShopWebApp.Repositories;
 
 namespace OnlineShopWebApp.Controllers
 {
-    public class AdminController(IProductRepository productRepository) : Controller
+    public class AdminController(IProductRepository productRepository, IOrdersRepository ordersRepository) : Controller
     {
+        #region Orders
         public IActionResult Orders()
         {
-            return View();
+            var orders = ordersRepository.GetAll();
+            return View(orders);
         }
+
+        public IActionResult DetailOrder(Guid orderId)
+        {
+            var orders = ordersRepository.TryGetById(orderId);
+            return View(orders);
+        }
+
+        public IActionResult UpdateOrderStatus(Guid orderId, OrderStatus status)
+        {
+            ordersRepository.UpdateStatus(orderId, status);
+            return RedirectToAction(nameof(Orders));
+        }
+
+        #endregion
+
         public IActionResult Users()
         {
             return View();
@@ -18,6 +35,7 @@ namespace OnlineShopWebApp.Controllers
         {
             return View();
         }
+        #region Products
         public IActionResult Products()
         {
             var products = productRepository.GetAll();
@@ -62,5 +80,6 @@ namespace OnlineShopWebApp.Controllers
             productRepository.Update(product);
             return RedirectToAction("Products");
         }
+        #endregion
     }
 }

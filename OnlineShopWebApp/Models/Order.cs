@@ -16,6 +16,9 @@ namespace OnlineShopWebApp.Models
         [Required]
         public DeliveryUser DeliveryUser { get; set; }
 
+        [Required]
+        public OrderStatus Status { get; set; }
+
         [ValidateNever]
         public DateTime CreationDateTime { get; set; }
 
