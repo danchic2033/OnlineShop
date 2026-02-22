@@ -12,5 +12,25 @@ namespace OnlineShopWebApp.Repositories
             order.DeliveryUser.Id = Guid.NewGuid();
             _orders.Add(order);
         }
+
+        public List<Order> GetAll()
+        {
+            return _orders;
+        }
+
+        public Order? TryGetById(Guid id)
+        {
+            return _orders.FirstOrDefault(o => o.Id == id);
+        }
+
+        public void UpdateStatus(Guid orderId, OrderStatus newStatus)
+        {
+            var existingOrder = TryGetById(orderId);
+
+            if (existingOrder != null)
+            {
+                existingOrder.Status = newStatus;
+            }
+        }
     }
 }
