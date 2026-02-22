@@ -4,7 +4,9 @@ using OnlineShopWebApp.Repositories;
 
 namespace OnlineShopWebApp.Controllers
 {
-    public class AdminController(IProductRepository productRepository, IOrdersRepository ordersRepository) : Controller
+    public class AdminController(IProductRepository productRepository,
+                                IOrdersRepository ordersRepository,
+                                IRolesRepository rolesRepository) : Controller
     {
         #region Orders
         public IActionResult Orders()
@@ -31,10 +33,44 @@ namespace OnlineShopWebApp.Controllers
         {
             return View();
         }
+
+        #region Roles
         public IActionResult Roles()
+        {
+            var roles = rolesRepository.GetAll();
+            return View(roles);
+        }
+
+        public IActionResult AddRole()
         {
             return View();
         }
+
+        [HttpPost]
+        public IActionResult AddRole(Role role)
+        {
+            if (rolesRepository.TryGetByName(role.Name) != null)
+            {
+                ModelState.AddModelError("", "Такая роль уже существует!");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(role);
+            }
+
+            rolesRepository.Add(role);
+
+            return RedirectToAction(nameof(Roles));
+        }
+
+        public IActionResult DeleteRole(Guid roleId)
+        {
+            rolesRepository.Delete(roleId);
+
+            return RedirectToAction(nameof(Roles));
+        }
+        #endregion
         #region Products
         public IActionResult Products()
         {

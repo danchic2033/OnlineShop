@@ -17,6 +17,7 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<IOrdersRepository, OrdersRepository>();
             builder.Services.AddSingleton<IFavoritesRepository, FavoritesRepository>();
             builder.Services.AddSingleton<IComparisonRepository, ComparisonRepository>();
+            builder.Services.AddSingleton<IRolesRepository, RolesRepository>();
 
             builder.Services.Configure<RequestLocalizationOptions>(options =>
             {
