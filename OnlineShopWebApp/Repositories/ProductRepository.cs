@@ -53,5 +53,14 @@ namespace OnlineShopWebApp.Repositories
                 existingProduct.Description = product.Description;
             }
         }
+
+        public List<Product> Search(string? query)
+        {
+            if (query == null)
+            {
+                return [];
+            }
+            return _products.Where(p => p.Name.Contains(query, StringComparison.OrdinalIgnoreCase))?.ToList() ?? [];
+        }
     }
 }

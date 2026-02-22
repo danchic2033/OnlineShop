@@ -9,5 +9,6 @@ namespace OnlineShopWebApp.Repositories
         List<Product> GetAll();
         Product? TryGetById(int id);
         void Update(Product product);
+        List<Product> Search(string? query);
     }
 }
