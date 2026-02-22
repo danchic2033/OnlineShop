@@ -37,6 +37,11 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public ActionResult AddProduct(Product product)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(product);
+            }
+
             productRepository.Add(product);
             return RedirectToAction("Products");
         }
@@ -49,6 +54,11 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public ActionResult UpdateProduct(Product product)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(product);
+            }
+
             productRepository.Update(product);
             return RedirectToAction("Products");
         }

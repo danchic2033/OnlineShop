@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Localization;
 using OnlineShopWebApp.Repositories;
+using System.Globalization;
 
 namespace OnlineShopWebApp
 {
@@ -16,17 +18,24 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<IFavoritesRepository, FavoritesRepository>();
             builder.Services.AddSingleton<IComparisonRepository, ComparisonRepository>();
 
+            builder.Services.Configure<RequestLocalizationOptions>(options =>
+            {
+                var supportedCultures = new[]
+                {
+        new CultureInfo("en-US")
+    };
+                options.DefaultRequestCulture = new RequestCulture("en-US");
+                options.SupportedCultures = supportedCultures;
+                options.SupportedUICultures = supportedCultures;
+            });
+
+
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
-            {
-                app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
-            }
-
             app.UseHttpsRedirection();
+
+            app.UseRequestLocalization();
+
             app.UseRouting();
 
             app.UseAuthorization();
