@@ -14,6 +14,7 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<ICartsRepository, CartsRepository>();
             builder.Services.AddSingleton<IOrdersRepository, OrdersRepository>();
             builder.Services.AddSingleton<IFavoritesRepository, FavoritesRepository>();
+            builder.Services.AddSingleton<IComparisonRepository, ComparisonRepository>();
 
             var app = builder.Build();
 
