@@ -1,11 +1,26 @@
-﻿namespace OnlineShopWebApp.Models
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
+
+namespace OnlineShopWebApp.Models
 {
     public class Order
     {
         public Guid Id { get; set; }
+
+        [ValidateNever]
         public string UserId { get; set; }
+
+        [ValidateNever]
         public List<CartItem> Items { get; set; }
+
+        [Required]
         public DeliveryUser DeliveryUser { get; set; }
+
+        [ValidateNever]
         public DateTime CreationDateTime { get; set; }
+
+        public decimal? TotalCost => Items?.Sum(item => item.TotalPrice);
+
+        public int? ItemsQuantity => Items?.Sum(item => item.Quantity);
     }
 }
