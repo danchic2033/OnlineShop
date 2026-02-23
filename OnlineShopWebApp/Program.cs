@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Localization;
 using OnlineShopWebApp.Repositories;
+using Serilog;
 using System.Globalization;
 
 namespace OnlineShopWebApp
@@ -9,6 +10,15 @@ namespace OnlineShopWebApp
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // Конфигурация Serilog
+            Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Information()
+                .WriteTo.Console()
+                .CreateLogger();
+
+            // Подключение Serilog в качестве службы логирования по умолчанию
+            builder.Host.UseSerilog();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -23,8 +33,8 @@ namespace OnlineShopWebApp
             {
                 var supportedCultures = new[]
                 {
-        new CultureInfo("en-US")
-    };
+                    new CultureInfo("en-US")
+                };
                 options.DefaultRequestCulture = new RequestCulture("en-US");
                 options.SupportedCultures = supportedCultures;
                 options.SupportedUICultures = supportedCultures;
@@ -32,6 +42,8 @@ namespace OnlineShopWebApp
 
 
             var app = builder.Build();
+
+            app.UseSerilogRequestLogging();
 
             app.UseHttpsRedirection();
 
